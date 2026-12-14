@@ -30,7 +30,7 @@ struct Summary {
     int runOutHour;    // -1 if the tank never runs empty
 };
 
-// ----- input.cpp (Member 2) -----
+
 int readInt(const string& msg, int minV, int maxV);
 double readDouble(const string& msg, double minV, double maxV);
 void setWindow(bool* arr, int start, int end, bool value);
@@ -39,14 +39,13 @@ void inputTank(Tank* t);
 void inputActivities(Activity* acts, int* count);
 void loadDemo(Tank* t, bool* waterOn, bool* powerOn, Activity* acts, int* count);
 
-// ----- simulation.cpp (Member 1) -----
+
 Summary simulate(const Tank* tank, const bool* waterOn, const bool* powerOn,
                  const Activity* acts, int count,
                  double* hourlyLevel, double* hourlyUsed);
 void suggestImprovements(const Tank* tank, const bool* waterOn, const bool* powerOn,
                          Activity* acts, int count);
 
-// ----- output.cpp (Member 2) -----
 void printReport(const bool* waterOn, const bool* powerOn,
                  const double* hourlyLevel, const double* hourlyUsed);
 void printSummary(const Summary& s);
