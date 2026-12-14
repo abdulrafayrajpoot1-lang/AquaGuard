@@ -1,6 +1,5 @@
 #include "aquaguard.h"
 
-// Core simulation: runs 24 hours and returns a summary
 Summary simulate(const Tank* tank, const bool* waterOn, const bool* powerOn,
                  const Activity* acts, int count,
                  double* hourlyLevel, double* hourlyUsed) {
@@ -8,7 +7,7 @@ Summary simulate(const Tank* tank, const bool* waterOn, const bool* powerOn,
     Summary s = {0, 0, level, 0, -1};
 
     for (int h = 0; h < HOURS; h++) {
-        // Pump works only when water supply AND power are both available
+
         if (waterOn[h] && powerOn[h]) {
             double before = level;
             level += tank->pumpRate;
@@ -35,7 +34,7 @@ Summary simulate(const Tank* tank, const bool* waterOn, const bool* powerOn,
     return s;
 }
 
-// Smart suggestions: tries moving non-essential activities to pump hours
+
 void suggestImprovements(const Tank* tank, const bool* waterOn, const bool* powerOn,
                          Activity* acts, int count) {
     double lvl[HOURS], used[HOURS];
@@ -50,14 +49,14 @@ void suggestImprovements(const Tank* tank, const bool* waterOn, const bool* powe
     bool found = false;
     for (int i = 0; i < count; i++) {
         Activity* a = acts + i;
-        if (a->priority == 1) continue;        // never move essential activities
+        if (a->priority == 1) continue;        
 
         int originalHour = a->hour;
         int bestHour = originalHour;
         int bestShort = base.shortageHours;
 
         for (int h = 0; h < HOURS; h++) {
-            if (!(waterOn[h] && powerOn[h])) continue;   // only hours when pump runs
+            if (!(waterOn[h] && powerOn[h])) continue;   
             a->hour = h;
             Summary t = simulate(tank, waterOn, powerOn, acts, count, lvl, used);
             if (t.shortageHours < bestShort) {
@@ -65,7 +64,7 @@ void suggestImprovements(const Tank* tank, const bool* waterOn, const bool* powe
                 bestHour = h;
             }
         }
-        a->hour = originalHour;                // restore original hour
+        a->hour = originalHour;               
 
         if (bestHour != originalHour) {
             cout << "- Move \"" << a->name << "\" (" << a->liters << " L) from "
